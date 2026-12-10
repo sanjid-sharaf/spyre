@@ -30,12 +30,12 @@ class UnitOfMeasure(BaseModel):
 
 
 class Pricing(BaseModel):
-    id: int | None = None
-    sellPrices: list[str] | None = None
-    currMargin: str | None = None
-    currMarginPct: str | None = None
-    avgMargin: str | None = None
-    avgMarginPct: str | None = None
+    id: Optional[int] = None
+    sellPrices: Optional[list[str]] = None
+    currMargin: Optional[str] = None
+    currMarginPct: Optional[str] = None
+    avgMargin: Optional[str] = None
+    avgMarginPct: Optional[str] = None
 
 
 class ItemUDF(BaseModel):
@@ -141,7 +141,7 @@ class InventoryItem(BaseModel):
     manufactureCountry: Optional[str] = None
     harmonizedCode: Optional[str] = None
     extendedDescription: Optional[str] = None
-    pricing: Optional[Pricing | Dict[str, Pricing] | None ] = None
+    pricing: Optional[Union[Pricing, Dict[str, Pricing]]] = None
     salesTaxFlags: Optional[Dict[str, Union[str, int, float, bool]]] = None
     images: Optional[List[str]] = None
     defaultExpiryDate: Optional[str] = None
@@ -149,7 +149,7 @@ class InventoryItem(BaseModel):
     upload: Optional[bool] = None
     showOptions: Optional[bool] = None
     lastModified: Optional[str] = None
-    levy: Optional[Union[str | dict]] = None
+    levy: Optional[Union[str, dict]] = None
     udf: Optional[ItemUDF] = None
     createdBy: Optional[str] = None
     modifiedBy: Optional[str] = None
